@@ -1,0 +1,20 @@
+cmake_minimum_required(VERSION 3.10)
+project(absm C)
+
+add_library(absm SHARED absm.c)
+
+# OS별 이름 규칙 적용
+if(WIN32)
+    set_target_properties(absm PROPERTIES OUTPUT_NAME "winAbsm" SUFFIX ".dll")
+elseif(APPLE)
+    set_target_properties(absm PROPERTIES OUTPUT_NAME "macAbsm" SUFFIX ".dylib")
+else()
+    set_target_properties(absm PROPERTIES OUTPUT_NAME "luxAbsm" SUFFIX ".so")
+endif()
+
+# 결과물은 libOS 폴더에 생성
+set_target_properties(absm PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/libOS"
+    LIBRARY_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/libOS"
+    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/libOS"
+)
